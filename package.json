@@ -33,7 +33,7 @@
     "prebuild:prerender": "node scripts/generar-vistas.js",
     "prebuild:client-and-server-bundles": "node scripts/generar-vistas.js",
     "vistas:actualizar": "node scripts/generar-vistas.js",
-    "test": "node scripts/verificar-login.js && node scripts/verificar-vistas.js"
+    "test": "node scripts/verificar-login.js && node scripts/verificar-registro.js && node scripts/verificar-vistas.js"
   },
   "pre-commit": [],
   "private": true,

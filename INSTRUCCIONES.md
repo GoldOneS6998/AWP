@@ -12,7 +12,7 @@ Se mantienen Angular 7.1.4, AngularFire2 5.4.2 y Firebase 7.24.0 para reproducir
 2. Sustituye el objeto `firebase` en `src/environments/environment.ts` y `src/environments/environment.prod.ts` con la configuración web de ese proyecto antes de probar cuentas reales. Estos archivos se empaquetan en el cliente y no deben contener credenciales administrativas.
 3. Habilita correo y contraseña y, si vas a probarlo, Google en Authentication. Comprueba los dominios autorizados para el inicio de sesión local.
 4. Crea una base de Firestore para pruebas y aplica [sus reglas](./firestore.rules) solo en ese proyecto. Las listas están en `usuarios/{uid}/listas` y las tareas en la subcolección `tareas` de cada lista.
-5. Crea las cuentas de prueba en la consola de Authentication. La pantalla de registro todavía está pendiente. Inicia la aplicación con `npm start`. Entra con una cuenta de prueba, crea una lista y agrega una tarea. Al cerrar sesión y entrar con otra cuenta, la lista debe dejar de aparecer.
+5. Crea cuentas de prueba desde la ruta `/registro` o desde Authentication en el proyecto de desarrollo. Inicia la aplicación con `npm start`. Entra con una cuenta de prueba, crea una lista y agrega una tarea. Al cerrar sesión y entrar con otra cuenta, la lista debe dejar de aparecer.
 
 ## Renderizado en servidor
 

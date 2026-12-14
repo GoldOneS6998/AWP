@@ -1,3 +1,5 @@
+![What to do · Listas personales sincronizadas](./docs/portada.svg)
+
 # What to do · Listas personales
 
 Aplicación de Angular para organizar tareas por lista. Cada persona inicia sesión, crea listas y agrega descripciones y notas. Los cambios se sincronizan con Cloud Firestore y el borrado pide confirmación, tanto con el botón como con el gesto táctil.
@@ -14,14 +16,18 @@ npm test
 npm start
 ```
 
-Abre [localhost:4200](http://localhost:4200). La prueba simula Firebase Auth y comprueba la persistencia de sesión, la recuperación de acceso, el manejo de errores y la generación del visor de código. No envía correos.
+Abre [localhost:4200](http://localhost:4200). La prueba simula el registro y el acceso con Firebase Auth y comprueba la persistencia de sesión, la recuperación de acceso, el manejo de errores y la generación del visor de código. No envía correos.
+
+[Prueba de acceso](./scripts/verificar-login.js) · [Prueba de registro](./scripts/verificar-registro.js) · [Prueba del visor](./scripts/verificar-vistas.js)
+
+El formulario de registro comprueba el correo, la longitud de la contraseña y la coincidencia de ambos campos. Durante una solicitud desactiva el envío para no duplicar el alta. Las pruebas simulan la creación de cuenta y los errores de red sin usar datos reales.
 
 ## Recorrido
 
 | Ruta | Función |
 | --- | --- |
 | `/` y `/login` | Acceso con correo y contraseña o Google |
-| `/registro` | Pantalla reservada para el registro (pendiente) |
+| `/registro` | Registro con correo y confirmación de contraseña |
 | `/listas` y `/listas/:id` | Listas privadas y sus tareas |
 | `/informacion_pagina` | Visor del código de la aplicación |
 
