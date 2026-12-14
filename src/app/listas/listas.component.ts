@@ -59,6 +59,7 @@ export class ListasComponent implements OnInit,OnDestroy {
  }
  async eliminarLista(id:string):Promise<void> {
   if(!this.uid||this.guardando)return;
+  if(!window.confirm("¿Eliminar esta lista y todas sus tareas?"))return;
   this.guardando=true;this.error='';
   try {
    const listaRef=this.db.doc('usuarios/'+this.uid+'/listas/'+id).ref;
@@ -76,6 +77,7 @@ export class ListasComponent implements OnInit,OnDestroy {
  }
  async eliminarTarea(id:string):Promise<void> {
   if(!this.uid||!this.listaId||this.guardando)return;
+  if(!window.confirm("¿Eliminar esta tarea?"))return;
   this.guardando=true;this.error='';
   try{await this.db.doc('usuarios/'+this.uid+'/listas/'+this.listaId+'/tareas/'+id).delete();this.mensaje='Tarea eliminada.';}
   catch(e){this.error='No se pudo eliminar la tarea. Revisa permisos de Firestore.';}

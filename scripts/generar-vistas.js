@@ -7,14 +7,20 @@ const files = rootFiles.filter(name => fs.existsSync(path.join(root, name)));
 function walk(folder) {
   fs.readdirSync(path.join(root, folder), {withFileTypes: true}).forEach(entry => {
     const relative = folder + '/' + entry.name;
-    if (relative === 'src/assets/project-code' || entry.isSymbolicLink()) return;
+    if (entry.isSymbolicLink() || entry.name.startsWith('.')) return;
+    if (['src/environments', 'src/assets/project-code'].includes(relative)) return;
     if (entry.isDirectory()) walk(relative);
-    else if (entry.isFile()) files.push(relative);
+    else if (entry.isFile() && /\.(ts|js|html|css)$/i.test(entry.name)) files.push(relative);
   });
 }
 walk('src');
 walk('scripts');
 fs.mkdirSync(output, {recursive: true});
+// Elimina únicamente las copias hexadecimales que ya no pertenecen al visor.
+const ids = new Set(files.map(file => Buffer.from(file).toString('hex') + '.txt'));
+fs.readdirSync(output).forEach(name => {
+  if (/^[0-9a-f]+\.txt$/.test(name) && !ids.has(name)) fs.unlinkSync(path.join(output, name));
+});
 const entries = files.sort().map(relative => {
   const id = Buffer.from(relative).toString('hex');
   const name = path.basename(relative);

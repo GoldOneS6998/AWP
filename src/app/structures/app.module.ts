@@ -1,3 +1,4 @@
+import {TodoCardComponent} from '../todos/card/todo.card.component';
 import {ListasComponent} from '../listas/listas.component';
 import {BrowserModule} from '@angular/platform-browser';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -22,6 +23,7 @@ import {TransferHttpCacheModule} from '@nguniversal/common';
 @NgModule({
   declarations: [
     ListasComponent,
+    TodoCardComponent,
     AppComponent,
     HomeComponent,
     LoginComponent,
@@ -44,12 +46,3 @@ import {TransferHttpCacheModule} from '@nguniversal/common';
   bootstrap: [AppComponent]
 })
 export class AppModule { }
-
-
-
-
-
-
-
-
-
